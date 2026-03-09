@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MultIA — Tu empresa, potenciada por multiples inteligencias artificiales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#fff;--bg2:#FAFAF7;--bg3:#F5F1E8;--bg4:#FFF3D6;
+  --yellow:#FFD95A;--yd:#E8C000;--yh:#F0CD00;--ydim:rgba(255,217,90,.12);--yring:rgba(255,217,90,.4);
+  --ink:#1A1A1A;--mid:#555;--sub:#777;--pale:#AAA;
+  --border:#EAE3C9;--b2:#D9D0BB;--b3:#C8BDA8;
+  --green:#1A7A3C;--gbg:rgba(26,122,60,.08);
+  --sh0:0 1px 2px rgba(0,0,0,.05);
+  --sh1:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+  --sh2:0 4px 16px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.05);
+  --sh3:0 8px 36px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.05);
+  --r:8px;--r2:14px;
+  --f:'Figtree',system-ui,sans-serif;
+  --nh:60px;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--f);cursor:pointer}
+ul{list-style:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:4px}
+
+/* layout */
+.w{max-width:1100px;margin:0 auto;padding:0 44px}
+.w-sm{max-width:780px;margin:0 auto;padding:0 44px}
+
+/* type */
+.disp{font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.ttl{font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.tsub{font-size:17px;font-weight:400;line-height:1.7;color:var(--mid)}
+.tbody{font-size:15px;line-height:1.7;color:var(--mid)}
+
+/* buttons */
+.bY{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);font-size:14px;font-weight:700;font-family:var(--f);padding:12px 26px;border-radius:var(--r);border:2px solid var(--yd);box-shadow:0 2px 0 var(--yd);transition:background .15s,box-shadow .1s,transform .1s;cursor:pointer;letter-spacing:-.01em}
+.bY:hover{background:var(--yh);box-shadow:0 1px 0 var(--yd);transform:translateY(1px)}
+.bY.lg{font-size:15px;padding:14px 32px}
+.bG{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;font-family:var(--f);padding:12px 24px;border-radius:var(--r);border:1.5px solid var(--b2);box-shadow:var(--sh0);transition:all .15s;cursor:pointer}
+.bG:hover{background:var(--bg2);border-color:var(--b3);box-shadow:var(--sh1)}
+.bG.lg{font-size:15px;padding:14px 28px}
+.bNav{display:inline-flex;align-items:center;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:700;font-family:var(--f);padding:8px 18px;border-radius:6px;border:1.5px solid var(--yd);box-shadow:0 2px 0 var(--yd);transition:background .15s,box-shadow .1s,transform .1s;cursor:pointer}
+.bNav:hover{background:var(--yh);box-shadow:0 1px 0 var(--yd);transform:translateY(1px)}
+.bLnk{font-size:13px;font-weight:500;color:var(--sub);background:none;border:none;padding:7px 12px;border-radius:6px;transition:color .15s,background .15s;cursor:pointer}
+.bLnk:hover{color:var(--ink);background:var(--bg2)}
+
+/* chip */
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--ydim);border:1.5px solid var(--yring);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6800;margin-bottom:14px}
+.chip::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--yd);flex-shrink:0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.rs{opacity:0;transform:scale(.97);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.rs.on{opacity:1;transform:none}
+.d1{transition-delay:.06s}.d2{transition-delay:.13s}.d3{transition-delay:.21s}.d4{transition-delay:.3s}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:600;height:var(--nh);background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1.5px solid var(--border);display:flex;align-items:center}
+.ni{width:100%;max-width:1100px;margin:0 auto;padding:0 44px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo svg{width:28px;height:28px}
+.logo-t{font-size:20px;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.logo-t span{color:var(--yd)}
+.nl{display:flex;gap:2px}
+.nr{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ndiv{width:1px;height:18px;background:var(--border)}
+
+/* hero */
+#hero{padding:calc(var(--nh) + 52px) 0 52px;min-height:50vh;display:flex;align-items:center;background:var(--bg);position:relative;overflow:hidden}
+.hdots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(26,26,26,.07) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 80%)}
+.hglow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse at 50% 0%,rgba(255,217,90,.14),transparent 65%);pointer-events:none}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 400px;gap:52px;align-items:center;width:100%}
+.heyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--ydim);border:1.5px solid var(--yring);border-radius:100px;padding:5px 14px 5px 10px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6800;margin-bottom:20px}
+.edot{width:7px;height:7px;border-radius:50%;background:var(--yd);animation:ep 2.2s ease-in-out infinite}
+@keyframes ep{0%,100%{transform:scale(1)}50%{transform:scale(1.7);opacity:.4}}
+.htitle{margin-bottom:18px}
+.htitle mark{background:none;color:var(--ink);position:relative;display:inline}
+.htitle mark::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:6px;background:var(--yellow);z-index:-1;border-radius:2px;opacity:.85}
+.hsub{max-width:440px;margin-bottom:28px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.mbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mlbl{font-size:12px;font-weight:500;color:var(--pale);white-space:nowrap}
+.mc{display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--border);border-radius:100px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--mid);box-shadow:var(--sh0);transition:border-color .2s,color .15s}
+.mc:hover{border-color:var(--yellow);color:var(--ink)}
+.mcd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+/* preview card */
+.hcard{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);box-shadow:var(--sh3);overflow:hidden;flex-shrink:0}
+.hcbar{background:var(--bg2);border-bottom:1.5px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between}
+.hcdots{display:flex;gap:5px}
+.hcd{width:10px;height:10px;border-radius:50%}
+.hclbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pale)}
+.hcbadge{display:flex;align-items:center;gap:5px;background:var(--gbg);border:1px solid rgba(26,122,60,.2);border-radius:100px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)}
+.hcbody{padding:18px}
+.srow{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:8px;margin-bottom:5px;border:1.5px solid var(--border);background:var(--bg);transition:all .35s}
+.srow.active{background:var(--bg4);border-color:rgba(255,217,90,.55)}
+.srnum{width:22px;height:22px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--pale);flex-shrink:0;transition:all .35s}
+.srow.active .srnum{background:var(--yellow);border-color:var(--yd);color:var(--ink)}
+.srm{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pale);margin-bottom:1px;transition:color .3s}
+.srow.active .srm{color:var(--yd)}
+.srt{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
+.hcctx{margin-top:12px;padding:9px 12px;background:rgba(255,217,90,.08);border:1.5px solid rgba(255,217,90,.28);border-radius:7px;font-size:12px;color:#8a6800;font-weight:600;display:flex;align-items:center;gap:7px}
+
+/* logos bar */
+.lbar{border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);background:var(--bg);padding:18px 0}
+.lbi{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lblt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pale);margin-right:6px}
+.lbm{display:flex;align-items:center;gap:7px;padding:7px 15px;border-radius:100px;border:1.5px solid var(--border);background:var(--bg);font-size:13px;font-weight:700;color:var(--mid);box-shadow:var(--sh0);transition:all .2s}
+.lbm:hover{border-color:var(--yellow);color:var(--ink);transform:translateY(-1px);box-shadow:var(--sh1)}
+.lbd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* problema */
+#problema{background:var(--bg2);padding:64px 0}
+.probg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:var(--r2);overflow:hidden;margin-top:40px}
+.probc{background:var(--bg);padding:30px 26px;position:relative;transition:background .2s}
+.probc:hover{background:var(--bg2)}
+.probc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent;transition:background .25s}
+.probc:hover::before{background:var(--yellow)}
+.pbn{font-size:48px;font-weight:900;letter-spacing:-.05em;color:var(--b2);margin-bottom:18px;display:block;transition:color .25s}
+.probc:hover .pbn{color:var(--yellow)}
+.probc h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.probc p{font-size:14px;color:var(--mid);line-height:1.65}
+
+/* pipeline */
+#flujo{padding:72px 0}
+.ph{text-align:center;margin-bottom:52px}
+.pnodes{display:flex;gap:0;align-items:flex-start;position:relative}
+.pnodes::before{content:'';position:absolute;top:36px;left:calc(10% + 36px);right:calc(10% + 36px);height:2px;background:repeating-linear-gradient(90deg,var(--yellow) 0,var(--yellow) 8px,transparent 8px,transparent 16px);z-index:0;animation:dashani 1.2s linear infinite}
+@keyframes dashani{from{background-position:0 0}to{background-position:32px 0}}
+.pn{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;padding:0 6px}
+.pnorb{width:72px;height:72px;border-radius:50%;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:var(--sh1);margin-bottom:14px;flex-shrink:0;transition:all .35s}
+.pnorb.active{border-color:var(--yellow);background:var(--bg4);box-shadow:0 0 0 5px var(--ydim),var(--sh2)}
+.pnm{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pale);margin-bottom:8px;text-align:center;transition:color .3s}
+.pnm.active{color:var(--yd)}
+.pncard{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:13px 14px;width:100%;text-align:center;box-shadow:var(--sh0);transition:all .35s}
+.pncard.active{border-color:rgba(255,217,90,.5);background:var(--bg4);box-shadow:var(--sh1)}
+.pncard h4{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.pncard p{font-size:12px;color:var(--sub);line-height:1.5}
+.pnote{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:28px;background:var(--bg2);border:1.5px solid var(--border);border-radius:100px;padding:11px 28px;width:fit-content;margin-left:auto;margin-right:auto;font-size:13px;font-weight:600;color:var(--sub)}
+
+/* solucion */
+#solucion{background:var(--bg2);padding:72px 0}
+.solg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.solt p{font-size:15px;color:var(--mid);line-height:1.8;margin-bottom:12px}
+.solp{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.spi{display:flex;align-items:center;gap:13px;padding:13px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);font-size:14px;cursor:default;box-shadow:var(--sh0);transition:border-color .2s}
+.spi:hover{border-color:var(--yellow)}
+.spn{font-size:11px;font-weight:800;color:var(--yd);min-width:18px}
+.spi strong{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:1px}
+.spi span{font-size:12px;color:var(--sub);font-weight:400}
+.ecocard{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);padding:30px;box-shadow:var(--sh3);position:relative;overflow:hidden}
+.ecocard::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,217,90,.18),transparent 65%);pointer-events:none}
+.ecocenter{width:58px;height:58px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--ink);margin:0 auto 22px;box-shadow:0 0 0 9px rgba(255,217,90,.12),0 0 0 18px rgba(255,217,90,.05)}
+.ecog{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ecoi{background:var(--bg2);border:1.5px solid var(--border);border-radius:7px;padding:10px 13px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;transition:border-color .2s}
+.ecoi:hover{border-color:var(--yellow)}
+.ecod{width:7px;height:7px;border-radius:50%;background:var(--yd);flex-shrink:0}
+.ecoi span{font-size:11px;color:var(--sub);display:block;margin-top:1px;font-weight:400}
+
+/* pricing */
+#precios{padding:72px 0}
+.prh{text-align:center;margin-bottom:44px}
+.billt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;font-size:13px;color:var(--sub)}
+.btsw{position:relative;width:44px;height:24px;flex-shrink:0}
+.btsw input{opacity:0;position:absolute;inset:0;cursor:pointer;z-index:2;margin:0}
+.bttr{position:absolute;inset:0;background:var(--b2);border:1.5px solid var(--b3);border-radius:100px;transition:.2s;pointer-events:none}
+.btkn{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:var(--sh1);transition:transform .2s;pointer-events:none}
+.btsw input:checked~.bttr{background:var(--yellow);border-color:var(--yd)}
+.btsw input:checked~.btkn{transform:translateX(20px)}
+.spill{background:var(--gbg);color:var(--green);border:1px solid rgba(26,122,60,.2);border-radius:100px;padding:2px 9px;font-size:11px;font-weight:800}
+.priceg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);padding:28px;box-shadow:var(--sh1);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.plan:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.plan.feat{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,217,90,.2),var(--sh2)}
+.ribbon{position:absolute;top:18px;right:-28px;background:var(--yellow);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 34px;transform:rotate(35deg)}
+.pname{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);margin-bottom:10px}
+.pprice .pm{font-size:44px;font-weight:900;letter-spacing:-.05em;color:var(--ink);display:inline}
+.pprice .pa{font-size:44px;font-weight:900;letter-spacing:-.05em;color:var(--ink);display:none}
+.pprice .pp{font-size:13px;color:var(--pale);font-weight:400}
+.pprice.annual .pm{display:none}
+.pprice.annual .pa{display:inline}
+.pdesc{font-size:13px;color:var(--mid);line-height:1.55;margin-bottom:20px;padding-bottom:18px;border-bottom:1.5px solid var(--border)}
+.pflist{display:flex;flex-direction:column;gap:0;margin-bottom:24px}
+.pf{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:13px;color:var(--mid);border-bottom:1px solid rgba(0,0,0,.04)}
+.pf:last-child{border:none}
+.pfc{color:var(--green);font-size:14px;font-weight:800;flex-shrink:0;margin-top:1px}
+.pbtn{width:100%;padding:11px 0;border-radius:var(--r);font-size:14px;font-weight:700;font-family:var(--f);background:var(--bg2);border:1.5px solid var(--border);color:var(--ink);cursor:pointer;transition:all .15s;letter-spacing:-.01em}
+.pbtn:hover{background:var(--border);border-color:var(--b2)}
+.plan.feat .pbtn{background:var(--yellow);border-color:var(--yd);box-shadow:0 2px 0 var(--yd)}
+.plan.feat .pbtn:hover{background:var(--yh);box-shadow:0 1px 0 var(--yd);transform:translateY(1px)}
+
+/* modules */
+#modulos{background:var(--bg2);padding:72px 0}
+.modg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.modc{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);padding:28px;box-shadow:var(--sh1);position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.modc:hover{border-color:var(--b2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.modc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow)}
+.modn{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yd);margin-bottom:14px;display:block}
+.modc h3{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.modc p{font-size:14px;color:var(--mid);line-height:1.7;margin-bottom:16px}
+.modtags{display:flex;flex-wrap:wrap;gap:6px}
+.mt{background:var(--bg2);border:1.5px solid var(--border);border-radius:5px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--sub)}
+
+/* impacto */
+#impacto{padding:64px 0;background:var(--bg3)}
+.impg{display:flex;flex-direction:column;gap:0;background:var(--border);border-radius:var(--r2);overflow:hidden;margin-top:40px}
+.impr{display:grid;grid-template-columns:220px 1fr;background:var(--bg)}
+.impr+.impr{background:var(--bg2)}
+.irn{display:flex;align-items:center;justify-content:center;padding:30px 24px;border-right:1.5px solid var(--border);font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.05em;color:var(--yd);text-align:center}
+.irt{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.irt h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.irt p{font-size:14px;color:var(--mid);line-height:1.6}
+
+/* casos */
+#casos{padding:64px 0}
+.casosg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.casoc{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px;box-shadow:var(--sh0);transition:border-color .2s,box-shadow .2s,transform .2s}
+.casoc:hover{border-color:var(--b2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.ccat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yd);margin-bottom:10px;display:block}
+.casoc h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.casoc p{font-size:14px;color:var(--mid);line-height:1.65}
+.cchip{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border:1.5px solid var(--border);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--sub);margin-top:14px}
+
+/* seguridad */
+#seguridad{background:var(--bg2);padding:72px 0}
+.segg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.segt p{font-size:15px;color:var(--mid);line-height:1.8;margin-bottom:12px}
+.segl{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.segi{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);box-shadow:var(--sh0);transition:border-color .2s}
+.segi:hover{border-color:var(--yellow)}
+.segico{font-size:18px;flex-shrink:0;margin-top:1px}
+.segi strong{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.segi span{font-size:12px;color:var(--mid)}
+.arch{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r2);padding:26px;box-shadow:var(--sh2)}
+.archl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pale);margin-bottom:18px}
+.alayer{border:1.5px dashed;border-radius:var(--r);padding:13px 16px;margin-bottom:8px}
+.alayer:last-of-type{margin:0}
+.aln{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.alch{display:flex;gap:6px;flex-wrap:wrap}
+.alc{background:var(--bg2);border:1.5px solid var(--border);border-radius:5px;padding:3px 9px;font-size:11px;color:var(--sub)}
+.aarr{text-align:center;font-size:13px;color:var(--pale);margin:3px 0;user-select:none}
+.anote{margin-top:12px;padding:11px 15px;background:var(--gbg);border:1.5px solid rgba(26,122,60,.2);border-radius:var(--r);font-size:12px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:8px}
+
+/* prueba */
+#prueba{background:var(--bg2);padding:56px 0;text-align:center}
+.proofin{max-width:720px;margin:0 auto;padding:0 44px}
+.proofin p{font-size:17px;color:var(--mid);line-height:1.75;margin-bottom:20px}
+.proofbs{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.proofb{background:var(--bg);border:1.5px solid var(--border);border-radius:100px;padding:8px 18px;font-size:12px;font-weight:700;color:var(--sub);box-shadow:var(--sh0)}
+
+/* cta */
+#ctaf{background:var(--ink);padding:88px 0;text-align:center;position:relative;overflow:hidden}
+.ctabl{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(255,217,90,.1),transparent 65%);pointer-events:none}
+.ctadb{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);pointer-events:none}
+.ctain{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 44px}
+.ctachip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,217,90,.1);border:1.5px solid rgba(255,217,90,.25);border-radius:100px;padding:5px 14px 5px 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin-bottom:20px}
+.ctachip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:ep 2.2s ease-in-out infinite;flex-shrink:0}
+.ctain .disp{color:#fff;margin-bottom:14px}
+.ctain .disp mark{background:none;color:var(--yellow);font-style:italic}
+.ctain p{font-size:17px;color:rgba(255,255,255,.55);margin-bottom:32px;line-height:1.7}
+.ctabtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.ctatr{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.ctt{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.38);font-weight:700}
+.cttd{width:4px;height:4px;border-radius:50%;background:rgba(255,217,90,.6)}
+
+/* footer */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.08);padding:24px 0}
+.fr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fl{font-size:18px;font-weight:900;letter-spacing:-.04em;color:var(--yellow)}
+.ft{font-size:12px;color:rgba(255,255,255,.3)}
+.flinks{display:flex;gap:18px}
+.flinks a{font-size:12px;color:rgba(255,255,255,.4);transition:color .15s}
+.flinks a:hover{color:rgba(255,255,255,.75)}
+
+/* responsive */
+@media(max-width:1000px){
+  .w,.w-sm,.proofin,.ctain{padding:0 28px}
+  .ni{padding:0 28px}
+  .nl{display:none}
+  .hgrid{grid-template-columns:1fr;gap:32px}
+  .hcard{display:none}
+  .solg{grid-template-columns:1fr;gap:32px}
+  .segg{grid-template-columns:1fr;gap:32px}
+  .probg,.modg,.casosg{grid-template-columns:1fr 1fr}
+  .impr{grid-template-columns:160px 1fr}
+  .priceg{grid-template-columns:1fr}
+  .pnodes{flex-direction:column;gap:12px}
+  .pnodes::before{display:none}
+  .pn{flex-direction:row;align-items:center;gap:12px}
+  .pnorb{width:48px;height:48px;font-size:18px;margin:0;flex-shrink:0}
+  .pncard{text-align:left}
+  .ecog{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .w,.w-sm,.proofin,.ctain{padding:0 20px}
+  .ni{padding:0 20px}
+  .nr .bLnk{display:none}
+  .probg,.modg,.casosg{grid-template-columns:1fr}
+  .impr{grid-template-columns:1fr}
+  .irn{border-right:none;border-bottom:1.5px solid var(--border);padding:18px}
+  section{padding:48px 0}
+  #hero{padding-top:calc(var(--nh)+36px);min-height:auto}
+  .disp{font-size:28px}
+  .ctain .disp{font-size:26px}
+  .fr{flex-direction:column;text-align:center}
+  .flinks{justify-content:center}
+  .hbtns{flex-direction:column}
+  .hbtns .bY,.hbtns .bG{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="5" fill="#FFD95A"/>
+        <circle cx="4" cy="7" r="3" fill="#FFD95A" opacity=".65"/>
+        <circle cx="24" cy="7" r="3" fill="#FFD95A" opacity=".65"/>
+        <circle cx="4" cy="21" r="3" fill="#FFD95A" opacity=".65"/>
+        <circle cx="24" cy="21" r="3" fill="#FFD95A" opacity=".65"/>
+        <line x1="14" y1="9" x2="4" y2="7" stroke="#FFD95A" stroke-width="1.5" stroke-opacity=".55"/>
+        <line x1="14" y1="9" x2="24" y2="7" stroke="#FFD95A" stroke-width="1.5" stroke-opacity=".55"/>
+        <line x1="14" y1="19" x2="4" y2="21" stroke="#FFD95A" stroke-width="1.5" stroke-opacity=".55"/>
+        <line x1="14" y1="19" x2="24" y2="21" stroke="#FFD95A" stroke-width="1.5" stroke-opacity=".55"/>
+      </svg>
+      <span class="logo-t">Mult<span>IA</span></span>
+    </a>
+    <div class="nl">
+      <button class="bLnk" onclick="goto('modulos')">Producto</button>
+      <button class="bLnk" onclick="goto('casos')">Casos de uso</button>
+      <button class="bLnk" onclick="goto('precios')">Precios</button>
+      <button class="bLnk" onclick="goto('seguridad')">Seguridad</button>
+    </div>
+    <div class="nr">
+      <button class="bLnk">Iniciar sesion</button>
+      <button class="bNav" onclick="goto('ctaf')">Solicitar Demo</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hdots"></div>
+  <div class="hglow"></div>
+  <div class="w">
+    <div class="hgrid">
+      <div>
+        <div class="heyebrow rv"><span class="edot"></span>Plataforma Multi-IA Empresarial</div>
+        <h1 class="disp htitle rv d1">Tu empresa, potenciada por <mark>multiples inteligencias</mark> artificiales</h1>
+        <p class="tsub hsub rv d2">MultIA permite trabajar con multiples modelos de IA dentro de un solo entorno de trabajo con contexto compartido, conocimiento empresarial y automatizacion de procesos.</p>
+        <div class="hbtns rv d3">
+          <a href="#precios" class="bY lg">Probar MultIA &rarr;</a>
+          <a href="#precios" class="bG lg">Ver planes</a>
+        </div>
+        <div class="mbar rv d4">
+          <span class="mlbl">Integra con</span>
+          <div class="mc"><span class="mcd" style="background:#10a37f"></span>ChatGPT</div>
+          <div class="mc"><span class="mcd" style="background:#cc785c"></span>Claude</div>
+          <div class="mc"><span class="mcd" style="background:#4285f4"></span>Gemini</div>
+          <div class="mc"><span class="mcd" style="background:#1da1f2"></span>Grok</div>
+          <div class="mc"><span class="mcd" style="background:#7c6af7"></span>Copilot</div>
+        </div>
+      </div>
+      <div class="hcard rv d2">
+        <div class="hcbar">
+          <div class="hcdots"><div class="hcd" style="background:#ff5f57"></div><div class="hcd" style="background:#ffbd2e"></div><div class="hcd" style="background:#28ca41"></div></div>
+          <span class="hclbl">Flujo activo</span>
+          <span class="hcbadge"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>En proceso</span>
+        </div>
+        <div class="hcbody">
+          <div class="srow active" id="hr0"><div class="srnum">1</div><div><div class="srm">ChatGPT</div><div class="srt">Genera la estrategia inicial</div></div></div>
+          <div class="srow" id="hr1"><div class="srnum">2</div><div><div class="srm">Claude</div><div class="srt">Desarrolla el contenido</div></div></div>
+          <div class="srow" id="hr2"><div class="srnum">3</div><div><div class="srm">Gemini</div><div class="srt">Crea la presentacion</div></div></div>
+          <div class="srow" id="hr3"><div class="srnum">4</div><div><div class="srm">Grok</div><div class="srt">Genera el video</div></div></div>
+          <div class="srow" id="hr4"><div class="srnum">5</div><div><div class="srm">Copilot</div><div class="srt">Analiza los resultados</div></div></div>
+          <div class="hcctx">Contexto compartido en todos los pasos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="lbar">
+  <div class="lbi">
+    <span class="lblt">Compatible con</span>
+    <div class="lbm"><span class="lbd" style="background:#10a37f"></span>ChatGPT</div>
+    <div class="lbm"><span class="lbd" style="background:#cc785c"></span>Claude</div>
+    <div class="lbm"><span class="lbd" style="background:#4285f4"></span>Gemini</div>
+    <div class="lbm"><span class="lbd" style="background:#1da1f2"></span>Grok</div>
+    <div class="lbm"><span class="lbd" style="background:#7c6af7"></span>Copilot</div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="w" style="padding-top:64px;padding-bottom:64px">
+    <div class="rv"><div class="chip">El problema</div><h2 class="ttl">Las herramientas de IA actuales crean friccion</h2></div>
+    <div class="probg rv d1">
+      <div class="probc"><span class="pbn">01</span><h3>Tiempo perdido entre herramientas</h3><p>Las empresas usan multiples plataformas de IA que no comparten contexto. Cambiar de herramienta significa empezar desde cero en cada sesion.</p></div>
+      <div class="probc"><span class="pbn">02</span><h3>Friccion en el trabajo diario</h3><p>Los equipos duplican trabajo porque las herramientas no estan conectadas. Copiar y pegar entre plataformas consume horas que deberian usarse en trabajo real.</p></div>
+      <div class="probc"><span class="pbn">03</span><h3>Tiempo buscando informacion</h3><p>Gran parte del tiempo se pierde buscando documentos, politicas y datos internos dispersos en multiples sistemas sin acceso inteligente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUJO -->
+<section id="flujo" style="padding:72px 0">
+  <div class="w">
+    <div class="ph rv"><div class="chip">Como funciona</div><h2 class="ttl">Cinco modelos. Un solo contexto.</h2><p class="tsub" style="max-width:440px;margin:0 auto">Cada modelo hereda el trabajo del anterior. Sin repetir instrucciones. Sin perder contexto.</p></div>
+    <div class="rv d1">
+      <div class="pnodes" id="pnodes">
+        <div class="pn"><div class="pnorb active" id="po0">&#x1F7E2;</div><div class="pnm active" id="pm0">ChatGPT</div><div class="pncard active" id="pk0"><h4>Genera la idea</h4><p>Estrategia y mensajes clave</p></div></div>
+        <div class="pn"><div class="pnorb" id="po1">&#x1F7E0;</div><div class="pnm" id="pm1">Claude</div><div class="pncard" id="pk1"><h4>Desarrolla contenido</h4><p>Textos y scripts completos</p></div></div>
+        <div class="pn"><div class="pnorb" id="po2">&#x1F535;</div><div class="pnm" id="pm2">Gemini</div><div class="pncard" id="pk2"><h4>Crea presentacion</h4><p>Visuales y slides ejecutivos</p></div></div>
+        <div class="pn"><div class="pnorb" id="po3">&#x26A1;</div><div class="pnm" id="pm3">Grok</div><div class="pncard" id="pk3"><h4>Genera video</h4><p>Video corporativo listo</p></div></div>
+        <div class="pn"><div class="pnorb" id="po4">&#x1F7E3;</div><div class="pnm" id="pm4">Copilot</div><div class="pncard" id="pk4"><h4>Analiza resultados</h4><p>Dashboard en tiempo real</p></div></div>
+      </div>
+      <div class="pnote">El contexto se mantiene en cada paso &mdash; ningun modelo empieza desde cero</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCION -->
+<section id="solucion">
+  <div class="w" style="padding-top:72px;padding-bottom:72px">
+    <div class="solg">
+      <div class="solt">
+        <div class="chip rv">La solucion</div>
+        <h2 class="ttl rv d1">MultIA conecta todo en un solo entorno</h2>
+        <p class="tbody rv d2">MultIA es la capa de orquestacion que conecta los mejores modelos del mundo, los activa sobre el conocimiento real de tu empresa y los pone a trabajar juntos de forma continua y segura.</p>
+        <p class="tbody rv d3">Tres modulos que pueden usarse de forma independiente o como sistema integrado completo.</p>
+        <div class="solp rv d4">
+          <div class="spi"><span class="spn">01</span><div><strong>Multi-LLM Platform</strong><span>5 modelos, contexto compartido, sin friccion</span></div></div>
+          <div class="spi"><span class="spn">02</span><div><strong>Agentes de Conocimiento</strong><span>IA entrenada con la informacion de tu empresa</span></div></div>
+          <div class="spi"><span class="spn">03</span><div><strong>Automatizacion de Procesos</strong><span>Elimina el trabajo repetitivo. Opera 24/7</span></div></div>
+        </div>
+      </div>
+      <div class="ecocard rs d2">
+        <div class="ecocenter">M</div>
+        <div class="ecog">
+          <div class="ecoi"><div class="ecod"></div><div><strong>Multi-LLM</strong><span>5 modelos</span></div></div>
+          <div class="ecoi"><div class="ecod"></div><div><strong>Conocimiento</strong><span>Datos internos</span></div></div>
+          <div class="ecoi"><div class="ecod"></div><div><strong>Automatizacion</strong><span>24/7</span></div></div>
+          <div class="ecoi"><div class="ecod"></div><div><strong>Colaboracion</strong><span>Equipo + IA</span></div></div>
+          <div class="ecoi"><div class="ecod"></div><div><strong>Seguridad</strong><span>On-premise</span></div></div>
+          <div class="ecoi"><div class="ecod"></div><div><strong>Integraciones</strong><span>ERP, CRM, APIs</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="precios" style="padding:72px 0;background:var(--bg2)">
+  <div class="w">
+    <div class="prh rv">
+      <div class="chip" style="margin:0 auto 14px">Planes y precios</div>
+      <h2 class="ttl">Empieza hoy, escala a tu ritmo</h2>
+      <div class="billt">
+        <span>Mensual</span>
+        <label class="btsw"><input type="checkbox" id="btc"><div class="bttr"></div><div class="btkn"></div></label>
+        <span>Anual <span class="spill">20% ahorro</span></span>
+      </div>
+    </div>
+    <div class="priceg rv d1">
+      <div class="plan">
+        <div class="pname">Personal</div>
+        <div class="pprice" id="pp1"><span class="pm">$49</span><span class="pa">$39</span><span class="pp">/usuario/mes</span></div>
+        <p class="pdesc">Para individuos o pequenos equipos que quieren empezar a trabajar con multiples modelos de IA.</p>
+        <ul class="pflist">
+          <li class="pf"><span class="pfc">+</span>ChatGPT, Claude y Gemini</li>
+          <li class="pf"><span class="pfc">+</span>Contexto compartido entre modelos</li>
+          <li class="pf"><span class="pfc">+</span>Chats personales ilimitados</li>
+          <li class="pf"><span class="pfc">+</span>Hasta 5 proyectos colaborativos</li>
+          <li class="pf"><span class="pfc">+</span>5 GB de documentos</li>
+          <li class="pf"><span class="pfc">+</span>Soporte por email</li>
+        </ul>
+        <button class="pbtn">Comenzar gratis</button>
+      </div>
+      <div class="plan feat">
+        <div class="ribbon">Popular</div>
+        <div class="pname">Pro</div>
+        <div class="pprice" id="pp2"><span class="pm">$129</span><span class="pa">$99</span><span class="pp">/usuario/mes</span></div>
+        <p class="pdesc">Para empresas en crecimiento que necesitan agentes de conocimiento y automatizacion.</p>
+        <ul class="pflist">
+          <li class="pf"><span class="pfc">+</span>Todo lo del plan Personal</li>
+          <li class="pf"><span class="pfc">+</span>Los 5 modelos (incl. Grok y Copilot)</li>
+          <li class="pf"><span class="pfc">+</span>Agentes de Conocimiento (hasta 3)</li>
+          <li class="pf"><span class="pfc">+</span>50 GB de base de conocimiento</li>
+          <li class="pf"><span class="pfc">+</span>10 automatizaciones activas</li>
+          <li class="pf"><span class="pfc">+</span>Proyectos colaborativos ilimitados</li>
+          <li class="pf"><span class="pfc">+</span>Soporte prioritario</li>
+        </ul>
+        <button class="pbtn">Solicitar demo</button>
+      </div>
+      <div class="plan">
+        <div class="pname">Enterprise</div>
+        <div class="pprice"><span class="pm" style="font-size:32px;letter-spacing:-.03em">A medida</span></div>
+        <p class="pdesc">Para grandes organizaciones con requisitos de seguridad, compliance y despliegue on-premise.</p>
+        <ul class="pflist">
+          <li class="pf"><span class="pfc">+</span>Todo lo del plan Pro</li>
+          <li class="pf"><span class="pfc">+</span>Agentes de Conocimiento ilimitados</li>
+          <li class="pf"><span class="pfc">+</span>Automatizaciones ilimitadas</li>
+          <li class="pf"><span class="pfc">+</span>Despliegue on-premise o nube privada</li>
+          <li class="pf"><span class="pfc">+</span>SSO + auditoria avanzada</li>
+          <li class="pf"><span class="pfc">+</span>SLA garantizado</li>
+          <li class="pf"><span class="pfc">+</span>Integraciones personalizadas</li>
+        </ul>
+        <button class="pbtn">Hablar con ventas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modulos" style="padding:72px 0">
+  <div class="w">
+    <div class="rv"><div class="chip">Los modulos</div><h2 class="ttl">Tres productos. Una plataforma.</h2></div>
+    <div class="modg rv d1">
+      <div class="modc"><span class="modn">Modulo 01</span><h3>Multi-LLM Platform</h3><p>Conecta ChatGPT, Claude, Gemini, Grok y Copilot en un mismo entorno. Cambia de modelo sin perder contexto. Todos comparten memoria de trabajo.</p><div class="modtags"><span class="mt">Contexto compartido</span><span class="mt">5 modelos</span><span class="mt">Colaboracion</span></div></div>
+      <div class="modc"><span class="modn">Modulo 02</span><h3>Agentes de Conocimiento</h3><p>IA entrenada con la informacion interna de tu empresa. Responde preguntas sobre politicas, contratos y procesos. Puede ejecutar acciones directamente.</p><div class="modtags"><span class="mt">Enviar correos</span><span class="mt">Tickets</span><span class="mt">Reuniones</span><span class="mt">Aprobaciones</span></div></div>
+      <div class="modc"><span class="modn">Modulo 03</span><h3>Automatizacion de Procesos</h3><p>Automatiza tareas repetitivas que consumen tiempo humano valioso. Los agentes operan a velocidad de maquina, sin errores y sin descanso.</p><div class="modtags"><span class="mt">Ingreso de datos</span><span class="mt">CRM</span><span class="mt">Reportes</span><span class="mt">Solicitudes</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto" style="padding:64px 0;background:var(--bg3)">
+  <div class="w">
+    <div class="rv"><div class="chip">Impacto real</div><h2 class="ttl">Resultados medibles desde el primer mes</h2></div>
+    <div class="impg rv d1">
+      <div class="impr"><div class="irn">80%</div><div class="irt"><h3>Menos tiempo en tareas manuales</h3><p>Las empresas que adoptan MultIA reducen el tiempo dedicado a procesos operativos repetitivos en un promedio del 80% durante el primer mes.</p></div></div>
+      <div class="impr"><div class="irn">&lt;10s</div><div class="irt"><h3>Informacion empresarial disponible al instante</h3><p>Cualquier empleado puede acceder al conocimiento corporativo en menos de 10 segundos, sin buscar en carpetas ni interrumpir a companeros.</p></div></div>
+      <div class="impr"><div class="irn">24/7</div><div class="irt"><h3>Procesos automatizados de extremo a extremo</h3><p>Los agentes operan continuamente sin intervencion humana, procesando solicitudes, actualizando sistemas y generando reportes en tiempo real.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" style="padding:64px 0">
+  <div class="w">
+    <div class="rv"><div class="chip">Casos de uso</div><h2 class="ttl">Para cada area de tu empresa</h2></div>
+    <div class="casosg rv d1">
+      <div class="casoc"><span class="ccat">Marketing</span><h3>Generacion de campanas</h3><p>Ideacion con ChatGPT, redaccion con Claude, presentaciones con Gemini y video con Grok en un flujo continuo sin friccion.</p><div class="cchip">Pipeline Multi-LLM</div></div>
+      <div class="casoc"><span class="ccat">Operaciones</span><h3>Automatizacion de procesos</h3><p>Clasificacion de documentos, actualizacion de CRM, procesamiento de solicitudes y generacion de reportes sin intervencion manual.</p><div class="cchip">Automatizacion</div></div>
+      <div class="casoc"><span class="ccat">Direccion</span><h3>Analisis estrategico</h3><p>Consulta politicas, contratos y KPIs en lenguaje natural. El agente responde con precision desde la documentacion real de la empresa.</p><div class="cchip">Agente de Conocimiento</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section id="seguridad" style="padding:72px 0;background:var(--bg2)">
+  <div class="w">
+    <div class="segg">
+      <div class="segt">
+        <div class="chip rv">Seguridad y privacidad</div>
+        <h2 class="ttl rv d1">Tus datos no salen de tu empresa.</h2>
+        <p class="tbody rv d2">La mayoria de plataformas de IA envian tus datos a servidores externos. MultIA invierte ese modelo: puede instalarse directamente en tu infraestructura corporativa.</p>
+        <div class="segl rv d3">
+          <div class="segi"><span class="segico">&#x1F3DB;&#xFE0F;</span><div><strong>On-premise o nube privada</strong><span>Cero datos en servidores de terceros</span></div></div>
+          <div class="segi"><span class="segico">&#x1F510;</span><div><strong>Control total de accesos</strong><span>Permisos granulares por rol, equipo y proyecto</span></div></div>
+          <div class="segi"><span class="segico">&#x1F4CB;</span><div><strong>Auditoria completa</strong><span>Cada consulta y accion queda registrada</span></div></div>
+          <div class="segi"><span class="segico">&#x1F310;</span><div><strong>Cumplimiento regulatorio</strong><span>Compatible con GDPR, HIPAA e ISO 27001</span></div></div>
+        </div>
+      </div>
+      <div class="arch rs d2">
+        <div class="archl">Arquitectura de despliegue</div>
+        <div class="alayer" style="border-color:rgba(255,197,32,.55);background:rgba(255,217,90,.04)"><div class="aln" style="color:#c49900">Interfaz MultIA</div><div class="alch"><span class="alc">Web App</span><span class="alc">API</span><span class="alc">Mobile</span></div></div>
+        <div class="aarr">&updownarrow;</div>
+        <div class="alayer" style="border-color:rgba(66,133,244,.4);background:rgba(66,133,244,.03)"><div class="aln" style="color:#3b75c7">Orquestacion MultIA</div><div class="alch"><span class="alc">Modelos LLM</span><span class="alc">Agentes</span><span class="alc">Memoria</span></div></div>
+        <div class="aarr">&updownarrow;</div>
+        <div class="alayer" style="border-color:rgba(26,122,60,.35);background:rgba(26,122,60,.03)"><div class="aln" style="color:var(--green)">Tu infraestructura</div><div class="alch"><span class="alc">Servidores propios</span><span class="alc">Nube privada</span><span class="alc">VPN</span></div></div>
+        <div class="anote">&#x1F512; Ningun dato sale del perimetro de tu organizacion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRUEBA SOCIAL -->
+<section id="prueba" style="padding:56px 0">
+  <div class="proofin rv">
+    <div class="chip" style="margin:0 auto 16px">Quienes lo usan</div>
+    <p>Equipos de marketing, tecnologia y operaciones estan explorando el uso de flujos de IA conectada para transformar como trabajan, deciden y compiten en sus mercados.</p>
+    <div class="proofbs">
+      <div class="proofb">Marketing</div>
+      <div class="proofb">Operaciones</div>
+      <div class="proofb">Tecnologia</div>
+      <div class="proofb">Finanzas</div>
+      <div class="proofb">Recursos Humanos</div>
+      <div class="proofb">Direccion General</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="ctaf">
+  <div class="ctabl"></div>
+  <div class="ctadb"></div>
+  <div class="ctain">
+    <div class="ctachip rv">Empieza hoy</div>
+    <h2 class="disp rv d1">Empieza hoy con <mark>inteligencia artificial</mark> empresarial.</h2>
+    <p class="rv d2">MultIA es la plataforma que empresas como la tuya estan usando para transformar como trabajan, deciden y compiten.</p>
+    <div class="ctabtns rv d3">
+      <a href="#precios" class="bY lg">Probar MultIA &rarr;</a>
+      <a href="#" class="bG lg" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.85)">Solicitar Demo</a>
+    </div>
+    <div class="ctatr rv d4">
+      <div class="ctt"><span class="cttd"></span>Demo personalizada</div>
+      <div class="ctt"><span class="cttd"></span>Setup en 30 dias</div>
+      <div class="ctt"><span class="cttd"></span>Sin compromisos</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fr">
+      <span class="fl">MultIA</span>
+      <p class="ft">La plataforma de IA que une modelos, conocimiento y automatizacion.</p>
+      <div class="flinks">
+        <a href="#">Producto</a>
+        <a href="#">Precios</a>
+        <a href="#">Seguridad</a>
+        <a href="#">Contacto</a>
+      </div>
+      <p class="ft">&copy; 2025 MultIA</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function goto(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t&&a.getAttribute('href').length>1){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+const rvs=document.querySelectorAll('.rv,.rs');
+const ob=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -24px 0px'});
+rvs.forEach(el=>ob.observe(el));
+let hs=0;const hst=[0,1,2,3,4].map(i=>document.getElementById('hr'+i));
+function htick(){hst.forEach(s=>{if(s)s.classList.remove('active')});if(hst[hs])hst[hs].classList.add('active');hs=(hs+1)%5;}
+setInterval(htick,1600);
+let ps=0;
+function ptick(){[0,1,2,3,4].forEach(i=>{document.getElementById('po'+i)?.classList.remove('active');document.getElementById('pm'+i)?.classList.remove('active');document.getElementById('pk'+i)?.classList.remove('active');});document.getElementById('po'+ps)?.classList.add('active');document.getElementById('pm'+ps)?.classList.add('active');document.getElementById('pk'+ps)?.classList.add('active');ps=(ps+1)%5;}
+ptick();setInterval(ptick,1800);
+document.getElementById('btc').addEventListener('change',function(){document.querySelectorAll('.pprice').forEach(p=>{p.classList.toggle('annual',this.checked);});});
+document.querySelectorAll('.modc,.casoc,.probc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.background=`radial-gradient(200px at ${e.clientX-r.left}px ${e.clientY-r.top}px,rgba(255,217,90,.06),transparent 55%),var(--bg)`;});c.addEventListener('mouseleave',()=>c.style.background='');});
+</script>
+</body>
+</html>
